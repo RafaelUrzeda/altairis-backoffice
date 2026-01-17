@@ -1,0 +1,289 @@
+/* =========================
+   Base / Reset
+========================= */
+:root {
+  --bg: #0b1220;
+  --surface: #0f1a2e;
+  --card: #121f36;
+  --muted: #7f8aa3;
+  --text: #e9eefc;
+  --text-2: #cdd7f3;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --primary: #6ea8fe;
+  --primary-2: #4d89ff;
+  --danger: #ff6b6b;
+  --ok: #2dd4bf;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --gap: 14px;
+  --pad: 16px;
+
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: radial-gradient(1200px 700px at 20% 0%, #162a4b 0%, var(--bg) 55%);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* =========================
+   Layout
+========================= */
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 26px 0 60px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 18px;
+  letter-spacing: 0.2px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+h3 {
+  font-size: 15px;
+  margin: 14px 0 10px;
+  color: var(--text-2);
+}
+
+/* =========================
+   Sections / Cards
+========================= */
+.form-section,
+.search-section,
+.hotel-list,
+.reserva-list {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--pad);
+  margin: 14px 0;
+}
+
+.search-section {
+  display: flex;
+  gap: var(--gap);
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+/* A nice little divider line inside cards (optional) */
+.hr {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+/* =========================
+   Inputs / Selects
+========================= */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, transform 0.06s ease, background 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(233, 238, 252, 0.55);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(110, 168, 254, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Make date inputs readable */
+input[type="date"] {
+  color-scheme: dark;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+/* helper row layout for multiple inputs */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   Buttons
+========================= */
+.button,
+button {
+  appearance: none;
+  border: 1px solid rgba(110, 168, 254, 0.35);
+  background: linear-gradient(180deg, rgba(110, 168, 254, 0.22), rgba(77, 137, 255, 0.12));
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.08s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  width: auto; /* important so buttons don't stretch full-width unless you want that */
+}
+
+.button:hover,
+button:hover {
+  filter: brightness(1.08);
+  border-color: rgba(110, 168, 254, 0.65);
+}
+
+.button:active,
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Optional variants you can use by adding className */
+.button.secondary {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+.button.danger {
+  border-color: rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.10);
+}
+.button.ok {
+  border-color: rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.10);
+}
+
+/* =========================
+   Lists
+========================= */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  transition: background 0.2s ease, transform 0.08s ease, border-color 0.2s ease;
+}
+
+li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(110, 168, 254, 0.35);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Tables (for inventario)
+========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================
+   Small helper text
+========================= */
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =========================
+   Optional: badge for availability
+========================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.ok {
+  border-color: rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.10);
+}
+
+.badge.no {
+  border-color: rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.10);
+}
